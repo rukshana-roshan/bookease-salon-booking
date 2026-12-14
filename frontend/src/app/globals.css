@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-500-italic.css";
+@import "@fontsource-variable/jost";
+@import "@fontsource/pinyon-script/latin-400.css";
+
+/*
+ * BookEase design tokens: a luxury salon at night.
+ * onyx   #151211  ink, dark bands, buttons
+ * gold   #C9A36A  primary actions and fine rules
+ * ivory  #F3EEE7  page background
+ * line   #E3DBD0  borders on ivory
+ * The old token names (plum / mulberry / mist) are kept so every page picks up the new look.
+ */
+@theme {
+  --font-sans: "Jost Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+
+  --color-plum-950: #0c0a09;
+  --color-plum-900: #151211;
+  --color-plum-800: #262120;
+  --color-plum-700: #4a423d;
+  --color-plum-500: #7a6f66;
+  --color-plum-400: #a39788;
+  --color-plum-200: #d9cfc2;
+
+  --color-mulberry-50: #f7f0e4;
+  --color-mulberry-100: #efe2cb;
+  --color-mulberry-200: #dcc293;
+  --color-mulberry-500: #b98d4f;
+  --color-mulberry-600: #8c6a36;
+  --color-mulberry-700: #6f5329;
+
+  --color-gold-300: #e2c99a;
+  --color-gold-400: #d4b07a;
+  --color-gold-500: #c9a36a;
+  --color-gold-600: #b48a4c;
+
+  --color-mist: #f3eee7;
+  --color-line: #e3dbd0;
+  --color-jade-50: #eaf4ee;
+  --color-jade-600: #2f6f4f;
+  --color-amber-600: #a66a12;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-mist text-plum-900;
+  font-feature-settings: "ss01", "tnum" 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-600);
+  outline-offset: 2px;
+}
+
+/* Tailwind v4: @utility classes can be used in markup and in @apply. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+@utility font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+/* Small spaced capitals, as on the salon's signage. */
+@utility caps {
+  @apply text-[12px] font-medium uppercase tracking-[0.16em];
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-[12px] font-medium uppercase
+    tracking-[0.14em] transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-gold-500 text-plum-950 hover:bg-gold-400;
+}
+@utility btn-dark {
+  @apply btn bg-plum-900 text-white hover:bg-plum-800;
+}
+@utility btn-secondary {
+  @apply btn border border-plum-900/20 bg-transparent text-plum-900 hover:border-plum-900;
+}
+@utility btn-ghost {
+  @apply btn px-3 text-plum-700 hover:text-plum-900;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+}
+@utility btn-sm {
+  @apply px-3.5 py-2 text-[11px];
+}
+
+@utility input {
+  @apply block w-full rounded-sm border border-line bg-white px-3.5 py-2.5 text-[15px] text-plum-900
+    placeholder:text-plum-400 transition-colors focus:border-mulberry-500 focus:outline-none
+    focus:ring-4 focus:ring-gold-500/20;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-plum-800;
+}
+@utility panel {
+  @apply rounded-md border border-line bg-white;
+}
+
+/* Dotted leader used in the price list: Haircut ........ Rs. 1,500 */
+@utility leader {
+  @apply mx-3 flex-1 -translate-y-1.5 border-b border-dotted border-current opacity-30;
+}
+
+/* The appointment card: the one decorative motif in the product. */
+@utility ticket {
+  @apply relative overflow-hidden rounded-md border border-gold-500/25 bg-plum-900 text-white;
+}
+@utility ticket-tear {
+  @apply relative my-5 border-t border-dashed border-gold-500/30;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background: var(--color-mist);
+    transform: translateY(-50%);
+  }
+  /* --tp is the ticket's horizontal padding, so the notches sit exactly on its edges. */
+  &::before {
+    left: calc(-0.75rem - var(--tp, 1.5rem));
+  }
+  &::after {
+    right: calc(-0.75rem - var(--tp, 1.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- Motion ----------
+ * One orchestrated hero entrance, gentle reveals as sections scroll in,
+ * and motion that answers actions (dialogs, toasts, charts). All of it is
+ * switched off for people who ask their device for reduced motion.
+ */
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes scale-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes slide-up-toast { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes ken-burns { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes glow-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-fade-up { animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .anim-fade-in { animation: fade-in 0.6s ease-out both; }
+  .anim-scale-in { animation: scale-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .anim-slide-in-right { animation: slide-in-right 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .anim-toast { animation: slide-up-toast 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .anim-ken-burns { animation: ken-burns 2.8s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+  .anim-grow-x { animation: grow-x 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: left; }
+  .anim-grow-y { animation: grow-y 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: bottom; }
+  .anim-draw { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 0.6s 0.25s ease-out forwards; }
+  .anim-glow { animation: glow-pulse 2.4s ease-in-out infinite; }
+
+  /* Reveal on scroll: <Reveal> adds data-shown when the element enters the screen. */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+  .reveal-on-scroll[data-shown] { opacity: 1; transform: none; }
+
+  .lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgb(21 18 17 / 0.45); }
+}

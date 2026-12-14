@@ -1,0 +1,51 @@
+# Local development:  docker compose up -d db        (just the database)
+# Whole stack:        docker compose --profile full up --build   (database + API + website)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bookease
+      POSTGRES_USER: bookease
+      POSTGRES_PASSWORD: bookease
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookease -d bookease"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    profiles: ["full"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/bookease
+      DB_USER: bookease
+      DB_PASSWORD: bookease
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-please-0123456789}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@bookease.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+        NEXT_PUBLIC_BUSINESS_NAME: BookEase Salon
+        NEXT_PUBLIC_TIMEZONE: Asia/Colombo
+    profiles: ["full"]
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
